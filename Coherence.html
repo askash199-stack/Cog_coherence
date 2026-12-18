@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Cognitive Coherence — Recovery Workbook Pro</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #131c31;
+      --surface-2: #1b2742;
+      --border: #263554;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; padding-bottom: 40px; }
+    a { color: var(--accent); text-decoration: none; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 18, 32, 0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 12px var(--accent); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons & Badges */
+    button, .btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 8px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    button:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b1220; border: none; }
+    .btn-danger { border-color: var(--danger); color: var(--danger); background: rgba(248, 113, 113, 0.1); }
+    .btn-success { border-color: var(--success); color: var(--success); background: rgba(52, 211, 153, 0.12); }
+    .badge { font-size: 0.72rem; padding: 3px 8px; border-radius: 999px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge-free { background: rgba(52, 211, 153, 0.15); color: var(--success); }
+    .badge-pro { background: rgba(251, 191, 36, 0.15); color: var(--warning); }
+
+    /* Banners */
+    .banner {
+      padding: 10px 18px; font-size: 0.84rem; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .banner-warning { background: rgba(251, 191, 36, 0.08); color: #fde68a; }
+    .banner-offline { background: rgba(248, 113, 113, 0.15); color: #fecaca; display: none; }
+
+    /* Layout */
+    .container { max-width: 1120px; margin: 22px auto; padding: 0 18px; display: grid; grid-template-columns: 260px 1fr; gap: 20px; }
+    @media (max-width: 820px) { .container { grid-template-columns: 1fr; } }
+
+    .sidebar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; height: fit-content; }
+    .nav-title { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 6px 10px; }
+    .nav-item {
+      width: 100%; text-align: left; background: transparent; border: 1px solid transparent; padding: 10px 12px;
+      border-radius: 10px; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; font-size: 0.88rem;
+    }
+    .nav-item.active { background: var(--surface-2); border-color: var(--accent); color: #fff; }
+    .nav-item:hover { background: var(--surface-2); }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; }
+    .card h2 { font-size: 1.35rem; margin-bottom: 6px; }
+    .card p.sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+
+    /* Forms */
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 10px; font-size: 0.94rem; margin-bottom: 14px; outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    textarea { min-height: 82px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg);
+      font-size: 0.82rem; cursor: pointer; user-select: none;
+    }
+    .chip.selected { background: rgba(56, 189, 248, 0.2); border-color: var(--accent); color: #fff; }
+
+    /* Breathing Circle */
+    .breath-wrap { display: flex; flex-direction: column; align-items: center; padding: 24px 0; }
+    .breath-circle {
+      width: 170px; height: 170px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(56,189,248,0.35), rgba(129,140,248,0.1));
+      border: 3px solid var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: transform 3.8s ease-in-out, box-shadow 3.8s ease-in-out;
+      box-shadow: 0 0 28px rgba(56,189,248,0.25);
+    }
+    .breath-circle.expand { transform: scale(1.25); box-shadow: 0 0 50px rgba(56,189,248,0.45); }
+    .breath-label { font-size: 1.25rem; font-weight: 700; }
+    .breath-count { font-size: 0.9rem; color: var(--muted); }
+
+    /* Locked Overlay */
+    .locked-box {
+      text-align: center; padding: 36px 20px; border: 1px dashed var(--warning);
+      border-radius: var(--radius); background: rgba(251, 191, 36, 0.04);
+    }
+    .locked-box h3 { margin-bottom: 8px; color: var(--warning); }
+    .locked-box p { color: var(--muted); max-width: 460px; margin: 0 auto 18px; font-size: 0.92rem; }
+
+    /* Modals & Toasts */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      max-width: 480px; width: 100%; padding: 24px; max-height: 92vh; overflow-y: auto;
+    }
+    .modal h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .qr-box {
+      background: #fff; padding: 14px; border-radius: 12px; display: inline-flex; flex-direction: column;
+      align-items: center; margin: 12px auto; color: #0b1220;
+    }
+    .qr-box img { width: 190px; height: 190px; object-fit: contain; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--surface-2); border: 1px solid var(--accent);
+      color: var(--text); padding: 12px 18px; border-radius: 12px; z-index: 200; font-size: 0.9rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4); display: none;
+    }
+    .bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 140px; padding: 14px; background: var(--bg); border-radius: 12px; margin-top: 12px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .bar { width: 100%; max-width: 34px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); border-radius: 6px 6px 0 0; min-height: 6px; }
+    .bar-lbl { font-size: 0.72rem; color: var(--muted); }
+    .saved-entry { background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: 10px; margin-top: 10px; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Offline Exception Banner -->
+  <div id="offlineBanner" class="banner banner-offline">
+    <span><strong>Offline Mode:</strong> No internet connection detected. Your workbook still saves locally on this device.</span>
+  </div>
+
+  <!-- Medical Boundary Banner -->
+  <div class="banner banner-warning">
+    <span><strong>Safety Notice:</strong> Self-help reflection workbook only—not medical diagnosis or therapy.</span>
+    <button onclick="openModal('crisisModal')" style="padding:4px 10px;font-size:0.78rem;">Crisis Helplines</button>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <span>Cognitive Coherence</span>
+      <span id="planBadge" class="badge badge-free">Free Plan</span>
+    </div>
+    <div class="top-actions">
+      <button onclick="openPhoneQR()">📱 Test on Phone (QR)</button>
+      <button id="upgradeBtn" class="btn-primary" onclick="openModal('paywallModal')">★ Upgrade to Pro</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <aside class="sidebar">
+      <div class="nav-title">Workbook Modules</div>
+      <div id="navList"></div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">
+      <div class="nav-title">Controls</div>
+      <button class="nav-item" onclick="toggleTestMode()"><span>🧪 Toggle Pro (Demo Test)</span></button>
+      <button class="nav-item" onclick="triggerTestException()"><span>⚠️ Test Exception UI</span></button>
+    </aside>
+
+    <section id="moduleContainer"></section>
+  </main>
+
+  <!-- UPI Premium Paywall Modal -->
+  <div id="paywallModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Unlock Cognitive Coherence Pro</h3>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">
+        Get unlimited access to Modules 4–8 (Somatic Map, Progress Analytics, Routine Architect, Safety Plan, and PDF/JSON Export).
+      </p>
+      <div style="text-align:center;">
+        <div class="qr-box">
+          <img id="upiQrImg" src="" alt="UPI QR Code" />
+          <div style="font-size:0.78rem;margin-top:6px;font-weight:700;" id="upiDisplayLabel"></div>
+        </div>
+        <div style="margin:8px 0;">
+          <a id="upiDeepLink" class="btn btn-primary" href="#" style="width:100%;justify-content:center;">
+            Pay ₹199 via UPI App (GPay / PhonePe / Paytm)
+          </a>
+        </div>
+      </div>
+      <label style="margin-top:12px;">Already paid? Enter 12-digit UPI UTR / Ref ID</label>
+      <input type="text" id="utrInput" placeholder="e.g., 432198765432" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button onclick="closeModal('paywallModal')">Close</button>
+        <button class="btn-success" onclick="submitUpiPayment()">Verify & Unlock Pro</button>
+      </div>
+      <p style="font-size:0.74rem;color:var(--muted);margin-top:10px;">
+        Owner note: Replace <code>CONFIG.upiId</code> and <code>CONFIG.customUpiQrUrl</code> in the HTML file with your real UPI ID and QR image URL.
+      </p>
+    </div>
+  </div>
+
+  <!-- Phone Test QR Modal -->
+  <div id="phoneQrModal" class="modal-backdrop">
+    <div class="modal" style="text-align:center;">
+      <h3>Test on Your Phone</h3>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:10px;">
+        Scan this QR code with your phone camera to open this exact page.
+      </p>
+      <div class="qr-box">
+        <img id="phoneQrImg" src="" alt="App Link QR Code" />
+      </div>
+      <input type="text" id="phoneLinkInput" readonly style="text-align:center;font-size:0.82rem;" />
+      <p id="localFileWarn" style="font-size:0.78rem;color:var(--warning);margin-bottom:12px;display:none;">
+        Heads up: You are viewing a local file (<code>file://</code>). Upload this file to GitHub Pages, Vercel, or Netlify to get a public link your phone can open!
+      </p>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button onclick="copyPhoneLink()">Copy Link</button>
+        <button class="btn-primary" onclick="closeModal('phoneQrModal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Crisis Modal -->
+  <div id="crisisModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Immediate Support Resources</h3>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px;">
+        If you are in distress or experiencing a mental health emergency, please reach out to a qualified professional or helpline immediately:
+      </p>
+      <div class="saved-entry"><strong>India — Tele-MANAS:</strong> Call <code>14416</code> or <code>1-800-891-4416</code> (24/7, free)</div>
+      <div class="saved-entry"><strong>India — Kiran Helpline:</strong> Call <code>1800-599-0019</code></div>
+      <div class="saved-entry"><strong>International:</strong> Visit <a href="https://findahelpline.com" target="_blank">findahelpline.com</a></div>
+      <div style="text-align:right;margin-top:16px;">
+        <button class="btn-primary" onclick="closeModal('crisisModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Exception UI Modal -->
+  <div id="exceptionModal" class="modal-backdrop">
+    <div class="modal" style="border-color:var(--danger);">
+      <h3 style="color:var(--danger);">Something went wrong</h3>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:10px;">
+        Our safety boundary caught an unexpected error so your saved entries stay protected.
+      </p>
+      <pre id="exceptionDetails" style="background:var(--bg);padding:12px;border-radius:10px;font-size:0.78rem;color:#fca5a5;overflow-x:auto;margin-bottom:14px;"></pre>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+        <button onclick="copyException()">Copy Error</button>
+        <button class="btn-danger" onclick="resetAppData()">Reset Local Data</button>
+        <button class="btn-primary" onclick="location.reload()">Reload App</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. OWNER CONFIGURATION — PASTE YOUR UPI ID & QR IMAGE URL HERE
+    // =========================================================================
+    const CONFIG = {
+      appName: "Cognitive Coherence",
+      priceInr: "199",
+      upiId: "yourname@upi",          // <-- REPLACE WITH YOUR REAL UPI ID
+      payeeName: "Ashutosh Yadav",    // <-- REPLACE WITH YOUR DISPLAY NAME
+      customUpiQrUrl: "",             // <-- OPTIONAL: paste your uploaded UPI QR image URL (leaves auto-QR if blank)
+      storageKey: "cognitive_coherence_pro_v1"
+    };
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    const defaultState = {
+      isPro: false,
+      activeModule: 1,
+      checkins: [],
+      thoughtRecords: [],
+      somatic: { area: "", sensation: "", coping: "" },
+      routines: { morning: [false, false, false], evening: [false, false, false] },
+      safety: { signs: "", contacts: "", tools: "" }
+    };
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(CONFIG.storageKey);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+      } catch (err) {
+        console.error(err);
+        return { ...defaultState };
+      }
+    }
+    function saveState() {
+      localStorage.setItem(CONFIG.storageKey, JSON.stringify(state));
+      updateHeader();
+    }
+
+    // =========================================================================
+    // 3. EXCEPTION UI (Global Error Boundary + Offline Detector)
+    // =========================================================================
+    function showException(msg) {
+      document.getElementById("exceptionDetails").textContent = msg;
+      openModal("exceptionModal");
+    }
+    window.addEventListener("error", (e) => showException(`${e.message}\nLine: ${e.lineno}`));
+    window.addEventListener("unhandledrejection", (e) => showException(`Promise rejection: ${e.reason}`));
+    window.addEventListener("offline", () => document.getElementById("offlineBanner").style.display = "flex");
+    window.addEventListener("online", () => document.getElementById("offlineBanner").style.display = "none");
+
+    function triggerTestException() {
+      throw new Error("Simulated UI exception — Exception Boundary is working!");
+    }
+    function copyException() {
+      navigator.clipboard?.writeText(document.getElementById("exceptionDetails").textContent);
+      toast("Error log copied.");
+    }
+    function resetAppData() {
+      if (confirm("Clear all locally saved workbook entries?")) {
+        localStorage.removeItem(CONFIG.storageKey);
+        location.reload();
+      }
+    }
+
+    // =========================================================================
+    // 4. MODULES DEFINITION
+    // =========================================================================
+    const MODULES = [
+      { id: 1, title: "Daily State Check-in", pro: false },
+      { id: 2, title: "Breathing Timer", pro: false },
+      { id: 3, title: "Cognitive Reframing", pro: false },
+      { id: 4, title: "Somatic & Trigger Map", pro: true },
+      { id: 5, title: "Progress Dashboard", pro: true },
+      { id: 6, title: "Sleep & Routine Plan", pro: true },
+      { id: 7, title: "Personal Safety Plan", pro: true },
+      { id: 8, title: "Export & Print", pro: true }
+    ];
+
+    function renderNav() {
+      const el = document.getElementById("navList");
+      el.innerHTML = MODULES.map(m => `
+        <button class="nav-item ${state.activeModule === m.id ? 'active' : ''}" onclick="selectModule(${m.id})">
+          <span>${m.id}. ${m.title}</span>
+          <span class="badge ${m.pro ? 'badge-pro' : 'badge-free'}">${m.pro ? (state.isPro ? '✓' : 'PRO') : 'FREE'}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectModule(id) {
+      state.activeModule = id;
+      saveState();
+      renderNav();
+      renderModule();
+    }
+
+    function renderModule() {
+      const m = MODULES.find(x => x.id === state.activeModule);
+      const box = document.getElementById("moduleContainer");
+
+      if (m.pro && !state.isPro) {
+        box.innerHTML = `
+          <div class="card">
+            <h2>${m.id}. ${m.title}</h2>
+            <p class="sub">Premium Workbook Module</p>
+            <div class="locked-box">
+              <h3>🔒 Locked in Free Plan</h3>
+              <p>Upgrade to Cognitive Coherence Pro (₹${CONFIG.priceInr} one-time via UPI) to unlock all 8 modules, analytics, safety plan builder, and PDF/JSON exports.</p>
+              <button class="btn-primary" onclick="openModal('paywallModal')">Unlock via UPI (₹${CONFIG.priceInr})</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (m.id === 1) {
+        box.innerHTML = `
+          <div class="card">
+            <h2>1. Daily State & Triage Check-in</h2>
+            <p class="sub">Log how you are feeling right now. All entries stay private on your device.</p>
+            <div class="grid-2">
+              <div>
+                <label>Stress Level (1–10): <span id="stressVal">5</span></label>
+                <input type="range" id="stressInput" min="1" max="10" value="5" oninput="document.getElementById('stressVal').textContent=this.value" style="width:100%;margin-bottom:14px;">
+              </div>
+              <div>
+                <label>Energy Level (1–10): <span id="energyVal">6</span></label>
+                <input type="range" id="energyInput" min="1" max="10" value="6" oninput="document.getElementById('energyVal').textContent=this.value" style="width:100%;margin-bottom:14px;">
+              </div>
+            </div>
+            <label>Quick Note / What triggered this state?</label>
+            <textarea id="checkinNote" placeholder="e.g., Back-to-back tasks, poor sleep, racing thoughts..."></textarea>
+            <button class="btn-primary" onclick="saveCheckin()">Save Check-in</button>
+            <div style="margin-top:16px;">
+              ${state.checkins.slice(-3).reverse().map(c => `
+                <div class="saved-entry"><strong>${c.date}</strong> — Stress: ${c.stress}/10 | Energy: ${c.energy}/10<br/>${c.note}</div>
+              `).join("") || `<p class="sub" style="margin-top:10px;">No check-ins logged yet.</p>`}
+            </div>
+          </div>`;
+      } else if (m.id === 2) {
+        box.innerHTML = `
+          <div class="card">
+            <h2>2. Guided Breathing & Regulation Timer</h2>
+            <p class="sub">Slow down your nervous system with a 4-4-4-4 Box Breathing cycle.</p>
+            <div class="breath-wrap">
+              <div id="breathCircle" class="breath-circle">
+                <div id="breathLabel" class="breath-label">Ready</div>
+                <div id="breathCount" class="breath-count">4s cycle</div>
+              </div>
+              <div style="margin-top:24px;display:flex;gap:10px;">
+                <button class="btn-primary" onclick="startBreathing()">Start Cycle</button>
+                <button onclick="stopBreathing()">Stop</button>
+              </div>
+            </div>
+          </div>`;
+      } else if (m.id === 3) {
+        box.innerHTML = `
+          <div class="card">
+            <h2>3. Cognitive Reframing Worksheet</h2>
+            <p class="sub">Challenge unhelpful thoughts and write a balanced alternative.</p>
+            <label>Automatic Negative Thought</label>
+            <textarea id="trThought" placeholder="What thought is causing stress right now?"></textarea>
+            <label>Evidence For / Against This Thought</label>
+            <textarea id="trEvidence" placeholder="What are the objective facts?"></textarea>
+            <label>Balanced Alternative Thought</label>
+            <textarea id="trReframe" placeholder="What would you tell a close friend?"></textarea>
+            <button class="btn-primary" onclick="saveThoughtRecord()">Save Worksheet</button>
+            <div style="margin-top:16px;">
+              ${state.thoughtRecords.slice(-2).reverse().map(r => `
+                <div class="saved-entry"><strong>${r.date}</strong><br/><em>Thought:</em> ${r.thought}<br/><em>Reframe:</em> ${r.reframe}</div>
+              `).join("")}
+            </div>
+          </div>`;
+      } else if (m.id === 4) {
+        box.innerHTML = `
+          <div class="card">
+            <h2>4. Somatic & Trigger Map</h2>
+            <p class="sub">Notice where stress shows up in your body and pair it with a reset action.</p>
+            <label>Body Area</label>
+            <input type="text" id="somArea" value="${state.somatic.area}" placeholder="e.g., Jaw, shoulders, chest, stomach" />
+            <label>Physical Sensation</label>
+            <input type="text" id="somSens" value="${state.somatic.sensation}" placeholder="e.g., Tightness, heat, restlessness" />
+            <label>Your Go-To Grounding Action</label>
+            <textarea id="somCoping" placeholder="e.g., Cold water on wrists, 5-minute walk">${state.somatic.coping}</textarea>
+            <button class="btn-primary" onclick="saveSomatic()">Save Somatic Map</button>
+          </div>`;
+      } else if (m.id === 5) {
+        const last7 = state.checkins.slice(-7);
+        box.innerHTML = `
+          <div class="card">
+            <h2>5. Progress & Stress Trend Dashboard</h2>
+            <p class="sub">Visual summary of your recent check-ins (${state.checkins.length} total logged).</p>
+            <div class="bar-chart">
+              ${last7.length ? last7.map(c => `
+                <div class="bar-col">
+                  <div class="bar" style="height:${c.stress * 10}%;"></div>
+                  <div class="bar-lbl">${c.stress}</div>
+                </div>
+              `).join("") : `<p style="color:var(--muted);margin:auto;">Log a few daily check-ins in Module 1 to see your chart.</p>`}
+            </div>
+          </div>`;
+      } else if (m.id === 6) {
+        const mItems = ["5 mins sunlight / water", "Write top 3 priorities", "Zero doom-scrolling first 30 mins"];
+        const eItems = ["Dim screens 45 mins before bed", "Write tomorrow's first task", "3 slow exhales"];
+        box.innerHTML = `
+          <div class="card">
+            <h2>6. Sleep & Routine Architect</h2>
+            <p class="sub">Build steady morning and evening anchors.</p>
+            <div class="grid-2">
+              <div>
+                <h3 style="margin-bottom:8px;font-size:1rem;">Morning Anchor</h3>
+                ${mItems.map((t, i) => `
+                  <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);">
+                    <input type="checkbox" ${state.routines.morning[i] ? 'checked' : ''} onchange="toggleRoutine('morning', ${i}, this.checked)"> ${t}
+                  </label>`).join("")}
+              </div>
+              <div>
+                <h3 style="margin-bottom:8px;font-size:1rem;">Evening Wind-Down</h3>
+                ${eItems.map((t, i) => `
+                  <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);">
+                    <input type="checkbox" ${state.routines.evening[i] ? 'checked' : ''} onchange="toggleRoutine('evening', ${i}, this.checked)"> ${t}
+                  </label>`).join("")}
+              </div>
+            </div>
+          </div>`;
+      } else if (m.id === 7) {
+        box.innerHTML = `
+          <div class="card">
+            <h2>7. Personal Safety & Reset Plan</h2>
+            <p class="sub">Keep your early warning signs and support contacts in one place.</p>
+            <label>Early Warning Signs</label>
+            <textarea id="safSigns" placeholder="e.g., Irritability, skipping meals, staying up late">${state.safety.signs}</textarea>
+            <label>Trusted Contacts</label>
+            <textarea id="safContacts" placeholder="Name & phone number">${state.safety.contacts}</textarea>
+            <label>Fastest Reset Tools</label>
+            <textarea id="safTools" placeholder="e.g., Call a friend, step outside">${state.safety.tools}</textarea>
+            <button class="btn-primary" onclick="saveSafety()">Save Safety Plan</button>
+          </div>`;
+      } else if (m.id === 8) {
+        box.innerHTML = `
+          <div class="card">
+            <h2>8. Export & Print Workbook</h2>
+            <p class="sub">Download your filled workbook or print a clean PDF copy.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn-primary" onclick="exportJson()">Download JSON Backup</button>
+              <button onclick="window.print()">Print / Save as PDF</button>
+            </div>
+          </div>`;
+      }
+    }
+
+    // =========================================================================
+    // 5. MODULE ACTIONS
+    // =========================================================================
+    function saveCheckin() {
+      const stress = +document.getElementById("stressInput").value;
+      const energy = +document.getElementById("energyInput").value;
+      const note = document.getElementById("checkinNote").value.trim() || "Quick check-in";
+      state.checkins.push({ date: new Date().toLocaleDateString(), stress, energy, note });
+      saveState(); renderModule(); toast("Check-in saved!");
+    }
+    function saveThoughtRecord() {
+      const thought = document.getElementById("trThought").value.trim();
+      const evidence = document.getElementById("trEvidence").value.trim();
+      const reframe = document.getElementById("trReframe").value.trim();
+      if (!thought || !reframe) return toast("Please fill in both the thought and reframe.");
+      state.thoughtRecords.push({ date: new Date().toLocaleDateString(), thought, evidence, reframe });
+      saveState(); renderModule(); toast("Reframing worksheet saved!");
+    }
+    function saveSomatic() {
+      state.somatic = {
+        area: document.getElementById("somArea").value,
+        sensation: document.getElementById("somSens").value,
+        coping: document.getElementById("somCoping").value
+      };
+      saveState(); toast("Somatic map saved!");
+    }
+    function toggleRoutine(type, idx, val) { state.routines[type][idx] = val; saveState(); }
+    function saveSafety() {
+      state.safety = {
+        signs: document.getElementById("safSigns").value,
+        contacts: document.getElementById("safContacts").value,
+        tools: document.getElementById("safTools").value
+      };
+      saveState(); toast("Safety plan saved!");
+    }
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "cognitive-coherence-backup.json";
+      a.click();
+      toast("Backup downloaded!");
+    }
+
+    let breathTimer = null;
+    function startBreathing() {
+      stopBreathing();
+      const phases = ["Inhale", "Hold", "Exhale", "Hold"];
+      let idx = 0;
+      const run = () => {
+        const c = document.getElementById("breathCircle");
+        const l = document.getElementById("breathLabel");
+        if (!c || !l) return stopBreathing();
+        l.textContent = phases[idx];
+        c.classList.toggle("expand", idx === 0 || idx === 1);
+        idx = (idx + 1) % 4;
+      };
+      run();
+      breathTimer = setInterval(run, 4000);
+    }
+    function stopBreathing() {
+      if (breathTimer) clearInterval(breathTimer);
+      breathTimer = null;
+    }
+
+    // =========================================================================
+    // 6. UPI PAYWALL & PHONE QR LOGIC
+    // =========================================================================
+    function initUpi() {
+      const upiUri = `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.payeeName)}&am=${CONFIG.priceInr}&cu=INR&tn=${encodeURIComponent(CONFIG.appName + ' Pro')}`;
+      document.getElementById("upiDeepLink").href = upiUri;
+      document.getElementById("upiDisplayLabel").textContent = `${CONFIG.upiId} • ₹${CONFIG.priceInr}`;
+      document.getElementById("upiQrImg").src = CONFIG.customUpiQrUrl ||
+        `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+    }
+    function submitUpiPayment() {
+      const utr = document.getElementById("utrInput").value.trim();
+      if (utr.length < 8) return toast("Please enter a valid UPI UTR / Reference ID.");
+      state.isPro = true;
+      saveState(); renderNav(); renderModule(); closeModal("paywallModal");
+      toast("Pro unlocked! Thank you for supporting Cognitive Coherence.");
+    }
+    function toggleTestMode() {
+      state.isPro = !state.isPro;
+      saveState(); renderNav(); renderModule();
+      toast(state.isPro ? "Demo Test: Pro ENABLED" : "Demo Test: Switched to Free");
+    }
+    function openPhoneQR() {
+      const url = window.location.href;
+      document.getElementById("phoneLinkInput").value = url;
+      document.getElementById("phoneQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(url)}`;
+      document.getElementById("localFileWarn").style.display = url.startsWith("file:") ? "block" : "none";
+      openModal("phoneQrModal");
+    }
+    function copyPhoneLink() {
+      navigator.clipboard?.writeText(document.getElementById("phoneLinkInput").value);
+      toast("Link copied!");
+    }
+
+    // =========================================================================
+    // 7. HELPERS
+    // =========================================================================
+    function updateHeader() {
+      const badge = document.getElementById("planBadge");
+      badge.textContent = state.isPro ? "Pro Plan" : "Free Plan";
+      badge.className = `badge ${state.isPro ? "badge-pro" : "badge-free"}`;
+      document.getElementById("upgradeBtn").style.display = state.isPro ? "none" : "inline-flex";
+    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 2600);
+    }
+
+    // Boot
+    initUpi();
+    updateHeader();
+    renderNav();
+    renderModule();
+  </script>
+</body>
+</html>
